@@ -15,6 +15,8 @@ NeverTwice changes the order of work:
 5. NeverTwice retrieves the relevant current memory from the Meko datapack and warns the agent about known mistakes.
 6. The agent leaves a decision trace showing what it retrieved, what it decided, and what happened.
 
+Live demo: https://hexispace.com/NeverTwice/
+
 ## Demo story
 
 Agent A previously added blind payment retries and caused duplicate charges. The incident became an active mistake memory:
