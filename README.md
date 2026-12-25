@@ -160,4 +160,4 @@ NeverTwice addresses the brief by codifying project standards and decisions in o
 
 ## Status
 
-This repository is the new hackathon build. It does not contain HexiGrid code or private HexiGrid memory. The design applies proven ideas about governed memory, provenance, correction, and mistake prevention in a separate, focused product built around Meko.
+NeverTwice is a focused product built around Meko: governed memory, provenance, correction, and mistake prevention for coding agents.

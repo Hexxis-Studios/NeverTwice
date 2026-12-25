@@ -94,4 +94,4 @@ The next integration pass should map the full Meko surface into the product:
 
 ## Safety and IP boundary
 
-NeverTwice is a separate hackathon repository. It contains no HexiGrid source code and no private HexiGrid memory. It applies general, proven design ideas—governed memory, provenance, correction, supersession, and mistake prevention—in a new implementation built around Meko.
+NeverTwice applies governed memory, provenance, correction, supersession, and mistake prevention in a focused implementation built around Meko.

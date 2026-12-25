@@ -176,7 +176,7 @@ function renderConnections() {
   const cards = [
     {
       mark: 'Cx', title: 'Codex · ChatGPT', status: connections.codex.authenticated ? 'active' : 'proposed',
-      copy: 'Fresh assisted agent route. Uses Serenity’s ChatGPT-authenticated Codex CLI in read-only plan mode.',
+      copy: 'Fresh assisted agent route. Uses a ChatGPT-authenticated Codex CLI in read-only plan mode.',
       rows: [['Installed', connections.codex.installed ? 'yes' : 'no'], ['Version', connections.codex.version ?? 'unknown'], ['Auth', connections.codex.authMethod ?? 'not authenticated'], ['Model', `${connections.codex.model} · ${connections.codex.reasoningEffort}`]]
     },
     {

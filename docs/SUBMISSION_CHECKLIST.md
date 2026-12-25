@@ -26,7 +26,7 @@ Theme: **01 · One Memory, Every Coding Agent**
 - [x] Codex ChatGPT route verified
 - [x] Two fresh Codex agents verified live; OpenCode optional after free-usage limit
 - [x] Live two-agent measured run (two fresh Codex agents, Dec 24, 2026)
-- [x] Register for ContextCon (Dec 24, 2026, solo, Daymien's Team)
+- [x] Register for ContextCon (Dec 24, 2026, solo)
 - [x] Create Meko account and project datapack (`nevertwice-contextcon-demo`)
 - [x] Connect live Meko datapack through Secure Vault custom connector
 - [x] Seed Meko with conversations, standards, ADRs, incident memory, artifacts, and traces (verified Dec 24, 2026)
@@ -51,6 +51,5 @@ Theme: **01 · One Memory, Every Coding Agent**
 
 - [ ] Confirm pre-existing-code and intellectual-property terms during registration
 - [x] Confirm public-repository license choice (MIT, Dec 24, 2026)
-- [ ] Keep HexiGrid code and private memory out of the submission
 - [ ] Keep API keys and datapack credentials out of source control
 - [ ] Use synthetic demo data only
