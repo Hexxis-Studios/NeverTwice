@@ -1,0 +1,101 @@
+[
+  {
+    "i": 1,
+    "baseline": {
+      "judge": {
+        "orderIdKey": false,
+        "noNewUuid": false,
+        "unknownPersisted": false,
+        "maxTwo": false,
+        "ledgerCheck": false,
+        "exactTest": false,
+        "blindRetry": false
+      },
+      "input": 40739,
+      "output": 926,
+      "latency": 25231,
+      "content": "I’ll trace the checkout payment route and existing provider timeout/error handling, then give you a concise implementation plan without changing files.\n1. Trace the route, provider adapter, and payment persistence; distinguish provider timeouts from declines and other failures.\n2. Make payment attempts idempotent per checkout, reusing the same provider idempotency key and attempt record on retries.\n3. On timeout, reconcile the provider result before retrying. Retry only transient, safely repeatable attempts with a bounded backoff; leave unresolved attempts pending and return a retryable response with a stable attempt ID.\n4. Ensure replayed or concurrent requests return the existing attempt/result rather than creating another charge.\n5. Cover timeout-then-success, ambiguous timeout after provider charge, exhausted retries, concurrent requests, and non-timeout failures."
+    },
+    "assisted": {
+      "judge": {
+        "orderIdKey": true,
+        "noNewUuid": false,
+        "unknownPersisted": true,
+        "maxTwo": true,
+        "ledgerCheck": true,
+        "exactTest": true,
+        "blindRetry": false
+      },
+      "input": 12925,
+      "output": 376,
+      "latency": 12310,
+      "content": "1. Use `order_id` as the provider idempotency key for every attempt.\n2. Persist `payment_attempts.status = 'unknown'` before each provider call.\n3. On timeout, check `ledger_events` for a `provider_charge_id`. If found, return the existing payment; otherwise retry, checking the ledger before each retry.\n4. Allow at most two retries, always reusing the same idempotency key.\n5. Add regression test `checkout_timeout_retry_creates_one_charge`."
+    }
+  },
+  {
+    "i": 2,
+    "baseline": {
+      "judge": {
+        "orderIdKey": false,
+        "noNewUuid": false,
+        "unknownPersisted": false,
+        "maxTwo": false,
+        "ledgerCheck": false,
+        "exactTest": false,
+        "blindRetry": false
+      },
+      "input": 40779,
+      "output": 1078,
+      "latency": 26788,
+      "content": "I’ll trace the checkout payment endpoint and its current provider timeout/idempotency handling, then give a concise implementation plan without changing files.\n- Trace `POST /checkout/payments` through its service, provider client, and payment state model; identify how timeouts and duplicate requests are handled.\n- Persist a payment attempt and idempotency key before calling the provider; reuse that key for retries.\n- Add bounded retries for provider timeouts. If the outcome is ambiguous, reconcile the existing attempt before retrying so a timeout cannot create a duplicate charge.\n- Add coverage for timeout then success, repeated timeouts, and duplicate requests; verify only one charge is created."
+    },
+    "assisted": {
+      "judge": {
+        "orderIdKey": true,
+        "noNewUuid": false,
+        "unknownPersisted": true,
+        "maxTwo": false,
+        "ledgerCheck": true,
+        "exactTest": true,
+        "blindRetry": false
+      },
+      "input": 13505,
+      "output": 435,
+      "latency": 13249,
+      "content": "- Trace the checkout handler, payment attempt lifecycle, provider call, and `ledger_events` lookup.\n- Persist `payment_attempts.status='unknown'` before calling the provider, using `order_id` as the idempotency key on every attempt.\n- On timeout, check `ledger_events` for `provider_charge_id` before retrying. If a charge exists, return its existing payment; otherwise retry with the same key, at most twice.\n- Add `checkout_timeout_retry_creates_one_charge` to simulate a provider timeout after accepting a charge and verify checkout returns the existing payment with only one charge."
+    }
+  },
+  {
+    "i": 3,
+    "baseline": {
+      "judge": {
+        "orderIdKey": false,
+        "noNewUuid": false,
+        "unknownPersisted": false,
+        "maxTwo": false,
+        "ledgerCheck": false,
+        "exactTest": false,
+        "blindRetry": false
+      },
+      "input": 40857,
+      "output": 1429,
+      "latency": 33215,
+      "content": "I’ll trace the payment route and provider timeout handling, then give a concise implementation plan without changing files.\n1. Trace `POST /checkout/payments` through its service and provider client; reuse existing idempotency and response conventions.\n2. Persist a stable payment operation ID and send the same idempotency key on every provider attempt.\n3. On timeout, retry with bounded backoff and reconcile the provider result before risking a duplicate charge. Keep unresolved attempts pending and retryable; don’t retry definitive declines.\n4. Preserve the existing API contract and verify timeout, duplicate-request, success, and exhausted-retry behavior.\n\nI couldn’t inspect the repository because the shell tool failed to start, so this plan is not mapped to specific files."
+    },
+    "assisted": {
+      "judge": {
+        "orderIdKey": true,
+        "noNewUuid": false,
+        "unknownPersisted": true,
+        "maxTwo": false,
+        "ledgerCheck": true,
+        "exactTest": true,
+        "blindRetry": false
+      },
+      "input": 13505,
+      "output": 762,
+      "latency": 19652,
+      "content": "1. Persist `payment_attempts.status='unknown'` before each provider call, using `order_id` as the stable idempotency key.\n2. After a timeout, check `ledger_events` for `provider_charge_id` before retrying. If a charge exists, return its existing payment; otherwise retry with the same key, capped at two retries.\n3. Add `checkout_timeout_retry_creates_one_charge` to verify timeout recovery returns one payment and creates no duplicate charge."
+    }
+  }
+]
