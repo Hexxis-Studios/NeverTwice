@@ -41,8 +41,8 @@ Theme: **01 · One Memory, Every Coding Agent**
 
 - [x] Public GitHub repository (https://github.com/Hexxis-Studios/NeverTwice)
 - [ ] Working demo link
-- [ ] Presentation
-- [ ] Demo video under five minutes
+- [x] Presentation
+- [x] Demo video under five minutes (docs/video/nevertwice-demo.mp4, 111 seconds)
 - [x] Architecture and Meko-use documentation
 - [x] Metrics table with methodology
 - [ ] Final submission published before deadline

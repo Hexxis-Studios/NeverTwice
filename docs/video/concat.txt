@@ -1,0 +1,17 @@
+file '01-overview.png'
+duration 14
+file '02-incident.png'
+duration 16
+file '03-memory.png'
+duration 18
+file '04-baseline.png'
+duration 16
+file '05-assisted.png'
+duration 20
+file '06-connections.png'
+duration 8
+file '07-proof.png'
+duration 18
+file '08-close.png'
+duration 12
+file '08-close.png'
