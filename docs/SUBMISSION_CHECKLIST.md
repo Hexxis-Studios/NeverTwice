@@ -39,7 +39,7 @@ Theme: **01 · One Memory, Every Coding Agent**
 
 ## Submission assets
 
-- [ ] Public GitHub repository
+- [x] Public GitHub repository (https://github.com/Hexxis-Studios/NeverTwice)
 - [ ] Working demo link
 - [ ] Presentation
 - [ ] Demo video under five minutes
