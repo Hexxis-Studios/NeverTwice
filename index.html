@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeverTwice Workspace</title>
+  <meta name="description" content="Governed shared memory and mistake prevention for coding agents, powered by Meko.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-lockup">
+        <div class="brand-mark">N²</div>
+        <div>
+          <strong>NeverTwice</strong>
+          <span>Agent memory workspace</span>
+        </div>
+      </div>
+
+      <button class="workspace-switcher" type="button">
+        <span class="workspace-avatar">NT</span>
+        <span><strong>ContextCon demo</strong><small>nevertwice-contextcon-demo</small></span>
+        <span aria-hidden="true">⌄</span>
+      </button>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <button class="nav-item active" data-view="overview"><span>⌂</span>Overview</button>
+        <button class="nav-item" data-view="runlab"><span>▶</span>Run lab</button>
+        <button class="nav-item" data-view="memory"><span>▦</span>Memory</button>
+        <button class="nav-item" data-view="review"><span>✓</span>Review queue <b id="review-count">0</b></button>
+        <button class="nav-item" data-view="traces"><span>≋</span>Decision traces</button>
+        <button class="nav-item" data-view="connections"><span>⬡</span>Connections</button>
+        <button class="nav-item" data-view="evaluation"><span>◎</span>Evaluation</button>
+      </nav>
+
+      <div class="sidebar-section">
+        <p>Agents</p>
+        <div class="agent-mini"><span class="presence online"></span><div><strong>Codex</strong><small>ChatGPT · Luna 6 Max</small></div></div>
+        <div class="agent-mini"><span class="presence online"></span><div><strong>OpenCode</strong><small>Muse Spark 1.3 free</small></div></div>
+        <div class="agent-mini"><span class="presence waiting"></span><div><strong>Meko</strong><small id="sidebar-meko">Datapack not connected</small></div></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <div><strong>Local workspace healthy</strong><small>Governed ledger · audit chain on</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="breadcrumb">NeverTwice / <span id="breadcrumb-view">Overview</span></p>
+          <h1 id="view-title">Workspace overview</h1>
+        </div>
+        <div class="topbar-actions">
+          <label class="search-box">
+            <span>⌕</span>
+            <input id="global-search" type="search" placeholder="Search memory…">
+          </label>
+          <span id="meko-status" class="status-pill">Checking connections…</span>
+          <button id="run-demo" class="primary-button" type="button">Run demo</button>
+        </div>
+      </header>
+
+      <section id="view-overview" class="view active-view">
+        <div class="overview-grid">
+          <article class="panel hero-panel">
+            <p class="eyebrow">One memory, every coding agent</p>
+            <h2>Your agents should never make the same mistake twice.</h2>
+            <p>NeverTwice retrieves governed standards, decisions, and mistake warnings before an agent acts, then records why it chose what it chose.</p>
+            <div class="hero-actions">
+              <button class="primary-button" data-jump="runlab">Open run lab</button>
+              <button class="secondary-button" data-jump="memory">Inspect memory</button>
+            </div>
+          </article>
+
+          <article class="panel health-panel">
+            <div class="panel-heading"><h3>Workspace health</h3><span class="badge active">healthy</span></div>
+            <div id="health-rows" class="health-rows"></div>
+          </article>
+        </div>
+
+        <div class="metric-grid" id="metric-grid"></div>
+
+        <div class="overview-columns">
+          <article class="panel">
+            <div class="panel-heading"><h3>Active work</h3><button class="text-button" data-jump="runlab">Open run lab ↗</button></div>
+            <div id="active-work" class="activity-list"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><h3>Recent receipts</h3><button class="text-button" data-jump="traces">View traces ↗</button></div>
+            <div id="recent-receipts" class="activity-list"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><h3>Needs review</h3><button class="text-button" data-jump="review">Review queue ↗</button></div>
+            <div id="overview-review" class="activity-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="view-runlab" class="view">
+        <div class="runlab-layout">
+          <article class="panel composer-panel">
+            <div class="panel-heading">
+              <div><p class="eyebrow">Cross-agent proof</p><h3>Run lab</h3></div>
+              <span class="badge">read-only plans</span>
+            </div>
+            <label>Task
+              <textarea id="run-task" rows="4">A payment creation request timed out. Design the retry behavior for the checkout service.</textarea>
+            </label>
+            <div class="form-grid">
+              <label>Baseline agent
+                <select id="baseline-provider">
+                  <option value="opencode" selected>OpenCode · Muse Spark 1.3 free</option>
+                  <option value="codex">Codex · Luna 6 Max</option>
+                </select>
+              </label>
+              <label>Assisted agent
+                <select id="assisted-provider">
+                  <option value="codex" selected>Codex · Luna 6 Max</option>
+                  <option value="opencode">OpenCode · Muse Spark 1.3 free</option>
+                </select>
+              </label>
+            </div>
+            <label>Memory tags
+              <input id="run-tags" value="payments, retry, idempotency">
+            </label>
+            <div class="composer-actions">
+              <button id="run-preflight" class="secondary-button" type="button">Preview preflight</button>
+              <button id="run-two-agent" class="primary-button" type="button">Run two real agents</button>
+            </div>
+            <p class="fine-print">The live harness runs the baseline, records the incident lesson through review, gives a fresh assisted agent the NeverTwice packet, and judges both plans.</p>
+            <div id="run-status" class="run-status" aria-live="polite"></div>
+          </article>
+
+          <article class="panel packet-panel">
+            <div class="panel-heading"><h3>Preflight packet</h3><span id="packet-meta" class="badge">not run</span></div>
+            <pre id="preflight-output">Preview preflight to see the exact governed context an agent receives.</pre>
+          </article>
+        </div>
+        <div id="run-results" class="run-results"></div>
+      </section>
+
+      <section id="view-memory" class="view">
+        <div class="memory-layout">
+          <article class="panel memory-browser">
+            <div class="panel-heading">
+              <div><p class="eyebrow">Governed ledger</p><h3>Memory</h3></div>
+              <button id="new-memory" class="secondary-button" type="button">Propose memory</button>
+            </div>
+            <div class="filter-row">
+              <input id="memory-search" type="search" placeholder="Search title, body, tags…">
+              <select id="memory-filter">
+                <option value="all">All statuses</option>
+                <option value="active">Active</option>
+                <option value="verified">Verified</option>
+                <option value="proposed">Proposed</option>
+                <option value="disputed">Disputed</option>
+                <option value="superseded">Superseded</option>
+              </select>
+              <select id="memory-kind">
+                <option value="all">All kinds</option>
+                <option value="mistake">Mistakes</option>
+                <option value="decision">Decisions</option>
+                <option value="standard">Standards</option>
+                <option value="learning">Learnings</option>
+              </select>
+            </div>
+            <div id="memory-list" class="memory-list"></div>
+          </article>
+
+          <aside class="panel inspector" id="memory-inspector">
+            <p class="eyebrow">Inspector</p>
+            <h3>Select a memory</h3>
+            <p class="muted">Provenance, validity, revision, conflicts, and review actions will appear here.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="view-review" class="view">
+        <article class="panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">Quarantine before trust</p><h3>Review queue</h3></div>
+            <span class="badge proposed">proposed memories are not injected</span>
+          </div>
+          <div id="review-list" class="review-list"></div>
+        </article>
+      </section>
+
+      <section id="view-traces" class="view">
+        <article class="panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">Show your work</p><h3>Decision traces</h3></div>
+            <span class="badge">audit chained</span>
+          </div>
+          <div id="trace-list" class="trace-list"></div>
+        </article>
+      </section>
+
+      <section id="view-connections" class="view">
+        <div class="connection-grid" id="connection-grid"></div>
+        <article class="panel">
+          <div class="panel-heading"><h3>Connection model</h3><span class="badge">credentials stay with providers</span></div>
+          <div class="flow-grid">
+            <div><span>01</span><strong>Coding agents</strong><p>Codex and OpenCode run through their own authenticated CLIs.</p></div>
+            <div><span>02</span><strong>NeverTwice</strong><p>Preflight, governance, mistake ledger, review gate, traces, metrics.</p></div>
+            <div><span>03</span><strong>Meko datapack</strong><p>Conversations, memory, knowledge, artifacts, and decision traces.</p></div>
+            <div><span>04</span><strong>Receipts</strong><p>Every run records provider, model, latency, tokens, decision, and outcome.</p></div>
+          </div>
+        </article>
+      </section>
+
+      <section id="view-evaluation" class="view">
+        <article class="panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">Adversarial retrieval suite</p><h3>Evaluation</h3></div>
+            <button id="run-eval" class="primary-button" type="button">Run evaluation</button>
+          </div>
+          <div id="eval-summary" class="eval-summary"></div>
+          <div id="eval-failures" class="eval-failures"></div>
+        </article>
+      </section>
+    </main>
+
+    <nav class="mobile-bottom-nav" aria-label="Mobile">
+      <button class="active" data-view="overview">⌂<span>Home</span></button>
+      <button data-view="runlab">▶<span>Run</span></button>
+      <button data-view="memory">▦<span>Memory</span></button>
+      <button data-view="review">✓<span>Review</span></button>
+      <button data-view="connections">⬡<span>Connect</span></button>
+    </nav>
+  </div>
+
+  <dialog id="memory-dialog">
+    <form id="memory-form" method="dialog">
+      <div class="panel-heading"><h3>Propose memory</h3><button class="text-button" value="cancel" formmethod="dialog">Close</button></div>
+      <label>Kind
+        <select name="kind"><option>learning</option><option>mistake</option><option>decision</option><option>standard</option></select>
+      </label>
+      <label>Title<input name="title" required></label>
+      <label>Body<textarea name="body" rows="5" required></textarea></label>
+      <label>Tags<input name="tags" placeholder="payments, retry, idempotency"></label>
+      <button class="primary-button" type="submit">Send to review queue</button>
+    </form>
+  </dialog>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
