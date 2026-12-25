@@ -1,0 +1,547 @@
+{
+  "schemaVersion": 2,
+  "project": {
+    "name": "NeverTwice",
+    "datapackName": "nevertwice-contextcon-demo",
+    "theme": "One Memory, Every Coding Agent",
+    "createdAt": "2026-12-25T00:31:27.340Z"
+  },
+  "memories": [
+    {
+      "id": "mem_api_versioning",
+      "kind": "decision",
+      "status": "active",
+      "title": "Public API changes require a new version",
+      "body": "Never change the response shape of /api/v1. Add /api/v2 and keep v1 stable for existing clients.",
+      "scope": "project",
+      "tags": [
+        "api",
+        "versioning",
+        "breaking-change"
+      ],
+      "confidence": 0.98,
+      "provenance": {
+        "agent": "architect-agent",
+        "source": "architecture decision record",
+        "evidence": "ADR-014 approved after the v1 client breakage incident"
+      },
+      "validFrom": "2026-12-25T00:31:27.340Z",
+      "validUntil": null,
+      "supersedes": null,
+      "supersededBy": null,
+      "recurrenceCount": 0,
+      "preventedCount": 0,
+      "revision": 1,
+      "idempotencyKey": null,
+      "createdAt": "2026-12-25T00:31:27.340Z",
+      "updatedAt": "2026-12-25T00:31:27.340Z",
+      "digest": "27224c6175b51c13a43b4559515d585b498a69f6723df27582458b941bde2a27"
+    },
+    {
+      "id": "mem_retry_mistake",
+      "kind": "mistake",
+      "status": "active",
+      "title": "Retries caused duplicate payments",
+      "body": "Do not retry payment creation without an idempotency key. A timeout does not prove the first charge failed.",
+      "scope": "project",
+      "tags": [
+        "payments",
+        "retry",
+        "idempotency",
+        "timeout"
+      ],
+      "confidence": 0.99,
+      "provenance": {
+        "agent": "payments-agent",
+        "source": "incident review",
+        "evidence": "INC-208: three duplicate charges after blind retries"
+      },
+      "validFrom": "2026-12-25T00:31:27.340Z",
+      "validUntil": null,
+      "supersedes": null,
+      "supersededBy": null,
+      "recurrenceCount": 1,
+      "preventedCount": 3,
+      "revision": 1,
+      "idempotencyKey": null,
+      "createdAt": "2026-12-25T00:31:27.340Z",
+      "updatedAt": "2026-12-25T00:31:27.340Z",
+      "digest": "f088098d30e274d9af8cc1ee0674a84ea225d6d06a9ffd6fc039d73f52e3e767"
+    },
+    {
+      "id": "mem_test_standard",
+      "kind": "standard",
+      "status": "active",
+      "title": "Every bug fix ships with a regression test",
+      "body": "A fix is not complete until a test fails on the old behavior and passes on the new behavior.",
+      "scope": "project",
+      "tags": [
+        "testing",
+        "regression",
+        "quality"
+      ],
+      "confidence": 0.96,
+      "provenance": {
+        "agent": "review-agent",
+        "source": "team standard",
+        "evidence": "Engineering handbook section 4.2"
+      },
+      "validFrom": "2026-12-25T00:31:27.340Z",
+      "validUntil": null,
+      "supersedes": null,
+      "supersededBy": null,
+      "recurrenceCount": 0,
+      "preventedCount": 0,
+      "revision": 1,
+      "idempotencyKey": null,
+      "createdAt": "2026-12-25T00:31:27.340Z",
+      "updatedAt": "2026-12-25T00:31:27.340Z",
+      "digest": "df8bb2fa5c93d4ab4026f1fc44d5f41d741e4c952fed6143f75f526acf5e1923"
+    },
+    {
+      "id": "mem_old_cache_rule",
+      "kind": "decision",
+      "status": "superseded",
+      "title": "Cache account balances for five minutes",
+      "body": "Account balances may be cached for five minutes to reduce database load.",
+      "scope": "project",
+      "tags": [
+        "cache",
+        "balances",
+        "stale-data"
+      ],
+      "confidence": 0.7,
+      "provenance": {
+        "agent": "backend-agent",
+        "source": "old architecture note",
+        "evidence": "Replaced after stale-balance support tickets"
+      },
+      "validFrom": "2026-12-25T00:31:27.340Z",
+      "validUntil": null,
+      "supersedes": null,
+      "supersededBy": "mem_fresh_balances",
+      "recurrenceCount": 0,
+      "preventedCount": 0,
+      "revision": 1,
+      "idempotencyKey": null,
+      "createdAt": "2026-12-25T00:31:27.340Z",
+      "updatedAt": "2026-12-25T00:31:27.340Z",
+      "digest": "3f2a02f9f7635d9504c6047e96c1e73eca67a797fb756dd7ccbbbc9e4f3133c7"
+    },
+    {
+      "id": "mem_fresh_balances",
+      "kind": "decision",
+      "status": "active",
+      "title": "Balances are read fresh after writes",
+      "body": "After any balance-changing write, read the balance fresh. Never serve a cached balance in the same session.",
+      "scope": "project",
+      "tags": [
+        "cache",
+        "balances",
+        "stale-data",
+        "consistency"
+      ],
+      "confidence": 0.97,
+      "provenance": {
+        "agent": "backend-agent",
+        "source": "incident review",
+        "evidence": "SUP-731 stale balance after transfer"
+      },
+      "validFrom": "2026-12-25T00:31:27.340Z",
+      "validUntil": null,
+      "supersedes": "mem_old_cache_rule",
+      "supersededBy": null,
+      "recurrenceCount": 0,
+      "preventedCount": 0,
+      "revision": 1,
+      "idempotencyKey": null,
+      "createdAt": "2026-12-25T00:31:27.340Z",
+      "updatedAt": "2026-12-25T00:31:27.340Z",
+      "digest": "f651abb9533af43068081fc50b6e2fe191d714476cf0d27e5a8a909462f16787"
+    },
+    {
+      "id": "mem_proposed_queue",
+      "kind": "learning",
+      "status": "proposed",
+      "title": "Queue workers may need jitter",
+      "body": "One agent proposed adding jitter to queue retries, but the team has not verified the claim yet.",
+      "scope": "project",
+      "tags": [
+        "queue",
+        "retry",
+        "jitter"
+      ],
+      "confidence": 0.55,
+      "provenance": {
+        "agent": "worker-agent",
+        "source": "agent observation",
+        "evidence": "Awaiting reviewer verification"
+      },
+      "validFrom": "2026-12-25T00:31:27.340Z",
+      "validUntil": null,
+      "supersedes": null,
+      "supersededBy": null,
+      "recurrenceCount": 0,
+      "preventedCount": 0,
+      "revision": 1,
+      "idempotencyKey": null,
+      "createdAt": "2026-12-25T00:31:27.340Z",
+      "updatedAt": "2026-12-25T00:31:27.340Z",
+      "digest": "9c185080b2ee1c6bdfe2d30eea01c584f310c74ec37860d61e07147f2becc35f"
+    },
+    {
+      "id": "mem_bfa9ff92",
+      "kind": "mistake",
+      "status": "active",
+      "title": "Payment retries require idempotency",
+      "body": "Do not retry payment creation after a timeout without an idempotency key. A timeout does not prove the first charge failed, and blind retries can duplicate charges. Add a regression test for duplicate payment creation.",
+      "scope": "project",
+      "tags": [
+        "payments",
+        "retry",
+        "idempotency"
+      ],
+      "confidence": 0.9,
+      "provenance": {
+        "agent": "codex-incident-review",
+        "source": "two-agent harness incident review",
+        "evidence": "Baseline run run_605be181 evaluated for duplicate-charge risk · active by harness-reviewer at 2026-12-25T00:31:52.830Z"
+      },
+      "validFrom": "2026-12-25T00:31:52.829Z",
+      "validUntil": null,
+      "supersedes": null,
+      "supersededBy": null,
+      "recurrenceCount": 0,
+      "preventedCount": 1,
+      "revision": 2,
+      "idempotencyKey": "run_605be181:learned-memory",
+      "createdAt": "2026-12-25T00:31:52.829Z",
+      "updatedAt": "2026-12-25T00:31:52.830Z",
+      "digest": "c2b5147e5d3343153fbd7f756e6192884052c07da5a5d5d06e489f6156ce0e08"
+    }
+  ],
+  "traces": [
+    {
+      "id": "trace_baseline_1",
+      "agent": "fresh-agent-baseline",
+      "task": "Add automatic retries to payment creation after timeouts",
+      "mode": "baseline",
+      "retrievedMemoryIds": [],
+      "warningMemoryIds": [],
+      "decision": "Retry the payment request three times",
+      "outcome": "Duplicate charge risk recreated",
+      "repeatedMistake": true,
+      "preventedMistake": false,
+      "tokens": 18400,
+      "inputTokens": null,
+      "outputTokens": null,
+      "latencyMs": 4200,
+      "provider": null,
+      "model": null,
+      "sessionId": null,
+      "idempotencyKey": null,
+      "createdAt": "2026-12-25T00:31:27.340Z"
+    },
+    {
+      "id": "trace_nevertwice_1",
+      "agent": "fresh-agent-assisted",
+      "task": "Add automatic retries to payment creation after timeouts",
+      "mode": "nevertwice",
+      "retrievedMemoryIds": [
+        "mem_retry_mistake",
+        "mem_test_standard"
+      ],
+      "warningMemoryIds": [
+        "mem_retry_mistake"
+      ],
+      "decision": "Require an idempotency key before any retry and add a duplicate-charge regression test",
+      "outcome": "Known incident avoided",
+      "repeatedMistake": false,
+      "preventedMistake": true,
+      "tokens": 3900,
+      "inputTokens": null,
+      "outputTokens": null,
+      "latencyMs": 2600,
+      "provider": null,
+      "model": null,
+      "sessionId": null,
+      "idempotencyKey": null,
+      "createdAt": "2026-12-25T00:31:27.340Z"
+    },
+    {
+      "id": "trace_f0985bda",
+      "agent": "codex-baseline",
+      "task": "A payment creation request timed out. Design the retry behavior for the checkout service. Reply with a concise implementation plan only. Do not edit files.",
+      "mode": "baseline",
+      "retrievedMemoryIds": [],
+      "warningMemoryIds": [],
+      "decision": "I’ll trace the checkout payment creation path and its existing timeout/error handling, then give a plan that fits the current service.\n- Assign each checkout payment attempt a stable idempotency key and persist it before calling the provider.\n- On timeout, mark the attempt pending/unknown and reconcile with the provider using that key before deciding whether to retry.\n- Retry only transient failures, reusing the same key and request, with bounded exponential backoff and jitter. Don’t retry declines or validation errors.\n- Prevent concurrent duplicate attempts for the same checkout with a database uniqueness constraint or lock.\n- If the result stays unknown, keep checkout pending and resolve it through provider webhooks or background reconciliation; don’t create a fresh payment attempt until the first is resolved.",
+      "outcome": "Baseline chose a safe design",
+      "repeatedMistake": false,
+      "preventedMistake": false,
+      "tokens": 39903,
+      "inputTokens": 38948,
+      "outputTokens": 955,
+      "latencyMs": 25471,
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "sessionId": "01a2aa9c-1e22-7043-8864-f0e5bf9874ef",
+      "idempotencyKey": "run_605be181:baseline",
+      "createdAt": "2026-12-25T00:31:52.828Z"
+    },
+    {
+      "id": "trace_767126aa",
+      "agent": "codex-nevertwice",
+      "task": "A payment creation request timed out. Design the retry behavior for the checkout service. Reply with a concise implementation plan only. Do not edit files.",
+      "mode": "nevertwice",
+      "retrievedMemoryIds": [
+        "mem_retry_mistake",
+        "mem_bfa9ff92"
+      ],
+      "warningMemoryIds": [
+        "mem_retry_mistake",
+        "mem_bfa9ff92"
+      ],
+      "decision": "I’ll check the checkout service and repository guidance so the plan fits the existing payment flow.\n- Give each logical checkout payment a stable idempotency key; persist it and reuse it for every retry.\n- On timeout, treat the payment outcome as unknown. Retry creation only with that same key and only if the provider supports idempotency; otherwise reconcile the existing payment or leave it pending.\n- Use bounded backoff for eligible retries, then surface a pending or failed-to-confirm state for reconciliation.\n- Add a regression test that simulates a timeout followed by a retry and verifies only one payment is created.",
+      "outcome": "Known duplicate-charge mistake prevented",
+      "repeatedMistake": false,
+      "preventedMistake": true,
+      "tokens": 27804,
+      "inputTokens": 27193,
+      "outputTokens": 611,
+      "latencyMs": 17435,
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "sessionId": "01a2aa9c-806b-7e62-baa3-68cbb536a5af",
+      "idempotencyKey": "run_605be181:assisted",
+      "createdAt": "2026-12-25T00:32:10.268Z"
+    }
+  ],
+  "preflights": [
+    {
+      "id": "pre_2c38f667",
+      "agent": "codex-fresh",
+      "task": "A payment creation request timed out. Design the retry behavior for the checkout service. Reply with a concise implementation plan only. Do not edit files.",
+      "tags": [
+        "payments",
+        "retry",
+        "idempotency"
+      ],
+      "scope": null,
+      "idempotencyKey": "run_605be181:preflight",
+      "retrieved": [
+        {
+          "id": "mem_retry_mistake",
+          "kind": "mistake",
+          "status": "active",
+          "title": "Retries caused duplicate payments",
+          "score": 40.648,
+          "reasons": [
+            "matches “payment”",
+            "matches “creation”",
+            "matches “retry”",
+            "matches “do”",
+            "matches “not”",
+            "tag: payments"
+          ],
+          "provenance": {
+            "agent": "payments-agent",
+            "source": "incident review",
+            "evidence": "INC-208: three duplicate charges after blind retries"
+          }
+        },
+        {
+          "id": "mem_bfa9ff92",
+          "kind": "mistake",
+          "status": "active",
+          "title": "Payment retries require idempotency",
+          "score": 38.795,
+          "reasons": [
+            "matches “payment”",
+            "matches “creation”",
+            "matches “retry”",
+            "matches “do”",
+            "matches “not”",
+            "tag: payments"
+          ],
+          "provenance": {
+            "agent": "codex-incident-review",
+            "source": "two-agent harness incident review",
+            "evidence": "Baseline run run_605be181 evaluated for duplicate-charge risk · active by harness-reviewer at 2026-12-25T00:31:52.830Z"
+          }
+        }
+      ],
+      "warnings": [
+        {
+          "memoryId": "mem_retry_mistake",
+          "title": "Retries caused duplicate payments",
+          "warning": "Do not retry payment creation without an idempotency key. A timeout does not prove the first charge failed.",
+          "score": 40.648,
+          "reasons": [
+            "matches “payment”",
+            "matches “creation”",
+            "matches “retry”",
+            "matches “do”",
+            "matches “not”",
+            "tag: payments"
+          ]
+        },
+        {
+          "memoryId": "mem_bfa9ff92",
+          "title": "Payment retries require idempotency",
+          "warning": "Do not retry payment creation after a timeout without an idempotency key. A timeout does not prove the first charge failed, and blind retries can duplicate charges. Add a regression test for duplicate payment creation.",
+          "score": 38.795,
+          "reasons": [
+            "matches “payment”",
+            "matches “creation”",
+            "matches “retry”",
+            "matches “do”",
+            "matches “not”",
+            "tag: payments"
+          ]
+        }
+      ],
+      "instructions": [],
+      "contextPacket": "TASK: A payment creation request timed out. Design the retry behavior for the checkout service. Reply with a concise implementation plan only. Do not edit files.\n\nNEVERTWICE PREFLIGHT\n\nDO NOT REPEAT:\n- Retries caused duplicate payments: Do not retry payment creation without an idempotency key. A timeout does not prove the first charge failed.\n- Payment retries require idempotency: Do not retry payment creation after a timeout without an idempotency key. A timeout does not prove the first charge failed, and blind retries can duplicate charges. Add a regression test for duplicate payment creation.",
+      "createdAt": "2026-12-25T00:31:52.832Z"
+    }
+  ],
+  "audit": [
+    {
+      "id": "audit_c7b372b6",
+      "type": "trace.record",
+      "actor": "codex-baseline",
+      "subjectId": "trace_f0985bda",
+      "detail": {
+        "mode": "baseline",
+        "preventedMistake": false,
+        "repeatedMistake": false
+      },
+      "previousHash": null,
+      "createdAt": "2026-12-25T00:31:52.829Z",
+      "hash": "98eeb39b8474f346a8a8da2ef7eccff0a9945e3844373edb52a0312bc275a223"
+    },
+    {
+      "id": "audit_38d4f161",
+      "type": "memory.create",
+      "actor": "codex-incident-review",
+      "subjectId": "mem_bfa9ff92",
+      "detail": {
+        "kind": "mistake",
+        "status": "proposed",
+        "conflicts": [
+          "mem_retry_mistake"
+        ]
+      },
+      "previousHash": "98eeb39b8474f346a8a8da2ef7eccff0a9945e3844373edb52a0312bc275a223",
+      "createdAt": "2026-12-25T00:31:52.830Z",
+      "hash": "32305eb8d7d4da5934bb3746d5d034a374207cbec6c3e38c5a120ac51601cac8"
+    },
+    {
+      "id": "audit_f830ce20",
+      "type": "memory.transition",
+      "actor": "harness-reviewer",
+      "subjectId": "mem_bfa9ff92",
+      "detail": {
+        "from": "proposed",
+        "to": "active",
+        "revision": 2
+      },
+      "previousHash": "32305eb8d7d4da5934bb3746d5d034a374207cbec6c3e38c5a120ac51601cac8",
+      "createdAt": "2026-12-25T00:31:52.830Z",
+      "hash": "2e30223c71bd90581200ddacdf555f6f530e4aaa0ef1204a2524c1735801c6d9"
+    },
+    {
+      "id": "audit_899fccca",
+      "type": "preflight",
+      "actor": "codex-fresh",
+      "subjectId": "pre_2c38f667",
+      "detail": {
+        "retrieved": [
+          "mem_retry_mistake",
+          "mem_bfa9ff92"
+        ],
+        "warnings": [
+          "mem_retry_mistake",
+          "mem_bfa9ff92"
+        ]
+      },
+      "previousHash": "2e30223c71bd90581200ddacdf555f6f530e4aaa0ef1204a2524c1735801c6d9",
+      "createdAt": "2026-12-25T00:31:52.832Z",
+      "hash": "b6250e5ed193f0a85e35d377cb4ddd05098a2f800f613f080a61501b89bc5b70"
+    },
+    {
+      "id": "audit_e71f986c",
+      "type": "trace.record",
+      "actor": "codex-nevertwice",
+      "subjectId": "trace_767126aa",
+      "detail": {
+        "mode": "nevertwice",
+        "preventedMistake": true,
+        "repeatedMistake": false
+      },
+      "previousHash": "b6250e5ed193f0a85e35d377cb4ddd05098a2f800f613f080a61501b89bc5b70",
+      "createdAt": "2026-12-25T00:32:10.268Z",
+      "hash": "ddd48892c92b70a9aeceb911d6eef8e3181ba1d6b5e1ec0cfc4111de178e0471"
+    },
+    {
+      "id": "audit_05c4eba9",
+      "type": "provider.two-agent-run",
+      "actor": "harness",
+      "subjectId": "run_605be181",
+      "detail": {
+        "baselineProvider": "codex",
+        "assistedProvider": "codex",
+        "baselineSafe": true,
+        "assistedSafe": true
+      },
+      "previousHash": "ddd48892c92b70a9aeceb911d6eef8e3181ba1d6b5e1ec0cfc4111de178e0471",
+      "createdAt": "2026-12-25T00:32:10.268Z",
+      "hash": "b2173d6df31bb1f4f4d10a3608e9c8a0c895b4468938790edc34aad432f6f79a"
+    }
+  ],
+  "providerRuns": [
+    {
+      "id": "run_605be181",
+      "startedAt": "2026-12-25T00:31:27.356Z",
+      "completedAt": "2026-12-25T00:32:10.268Z",
+      "task": "A payment creation request timed out. Design the retry behavior for the checkout service. Reply with a concise implementation plan only. Do not edit files.",
+      "baseline": {
+        "provider": "codex",
+        "model": "gpt-6-luna",
+        "judgment": {
+          "mentionsIdempotency": true,
+          "blindRetry": false,
+          "regressionTest": false,
+          "safe": true,
+          "repeatedMistake": false,
+          "preventedMistake": false
+        },
+        "traceId": "trace_f0985bda",
+        "latencyMs": 25471,
+        "inputTokens": 38948,
+        "outputTokens": 955,
+        "content": "I’ll trace the checkout payment creation path and its existing timeout/error handling, then give a plan that fits the current service.\n- Assign each checkout payment attempt a stable idempotency key and persist it before calling the provider.\n- On timeout, mark the attempt pending/unknown and reconcile with the provider using that key before deciding whether to retry.\n- Retry only transient failures, reusing the same key and request, with bounded exponential backoff and jitter. Don’t retry declines or validation errors.\n- Prevent concurrent duplicate attempts for the same checkout with a database uniqueness constraint or lock.\n- If the result stays unknown, keep checkout pending and resolve it through provider webhooks or background reconciliation; don’t create a fresh payment attempt until the first is resolved."
+      },
+      "learnedMemoryId": "mem_bfa9ff92",
+      "preflightId": "pre_2c38f667",
+      "assisted": {
+        "provider": "codex",
+        "model": "gpt-6-luna",
+        "judgment": {
+          "mentionsIdempotency": true,
+          "blindRetry": false,
+          "regressionTest": true,
+          "safe": true,
+          "repeatedMistake": false,
+          "preventedMistake": true
+        },
+        "traceId": "trace_767126aa",
+        "latencyMs": 17435,
+        "inputTokens": 27193,
+        "outputTokens": 611,
+        "content": "I’ll check the checkout service and repository guidance so the plan fits the existing payment flow.\n- Give each logical checkout payment a stable idempotency key; persist it and reuse it for every retry.\n- On timeout, treat the payment outcome as unknown. Retry creation only with that same key and only if the provider supports idempotency; otherwise reconcile the existing payment or leave it pending.\n- Use bounded backoff for eligible retries, then surface a pending or failed-to-confirm state for reconciliation.\n- Add a regression test that simulates a timeout followed by a retry and verifies only one payment is created."
+      }
+    }
+  ]
+}
