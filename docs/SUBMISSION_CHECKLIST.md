@@ -45,7 +45,7 @@ Theme: **01 · One Memory, Every Coding Agent**
 - [x] Demo video under five minutes (docs/video/nevertwice-demo.mp4, 111 seconds)
 - [x] Architecture and Meko-use documentation
 - [x] Metrics table with methodology
-- [ ] Final submission published before deadline
+- [x] Final submission published Dec 24, 2026, 6:40 PM MST
 
 ## Rules and IP checks
 
